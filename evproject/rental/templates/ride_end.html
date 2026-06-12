@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ride Completed</title>
+</head>
+<body>
+
+<h2>Ride Completed ✅</h2>
+
+<p>Ride ID: {{ ride.id }}</p>
+<p>Fare: ₹{{ ride.fare }}</p>
+
+<button onclick="payNow()">Pay Now</button>
+
+<script>
+function payNow(){
+    alert("Payment Successful 💰");
+    window.location.href = "/dashboard/";
+}
+</script>
+
+</body>
+</html>

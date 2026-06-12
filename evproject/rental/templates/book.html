@@ -1,0 +1,346 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Book EV | EV Rental</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Segoe UI",sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(180deg,#f8fafc,#eef4ff);
+    color:#0f172a;
+}
+
+/* NAVBAR */
+
+.navbar{
+    background:white;
+    height:80px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 40px;
+    box-shadow:0 2px 20px rgba(0,0,0,.05);
+}
+
+.navbar h2{
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+    display:flex;
+    gap:20px;
+    align-items:center;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#475569;
+    font-weight:600;
+}
+
+.btn-small{
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white !important;
+    padding:10px 18px;
+    border-radius:12px;
+}
+
+/* HERO */
+
+.container{
+    max-width:1200px;
+    margin:80px auto;
+    padding:20px;
+    text-align:center;
+}
+
+.container h1{
+    font-size:52px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#64748b;
+    font-size:18px;
+    margin-bottom:50px;
+}
+
+/* ACTIONS */
+
+.action-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+    margin-bottom:50px;
+}
+
+.action-card{
+    background:white;
+    border-radius:30px;
+    padding:40px;
+    text-decoration:none;
+    color:#0f172a;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+    transition:.3s;
+}
+
+.action-card:hover{
+    transform:translateY(-8px);
+}
+
+.action-card i{
+    font-size:60px;
+    margin-bottom:20px;
+    color:#2563eb;
+}
+
+.action-card h3{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.action-card p{
+    color:#64748b;
+}
+
+/* INFO CARDS */
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.info-card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+}
+
+.info-card h3{
+    color:#2563eb;
+    margin-bottom:10px;
+}
+
+.info-card p{
+    color:#64748b;
+}
+
+/* FOOTER */
+
+.footer{
+    background:white;
+    margin-top:80px;
+    border-top:1px solid #e2e8f0;
+}
+
+.footer-container{
+    max-width:1200px;
+    margin:auto;
+    padding:50px 20px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:40px;
+}
+
+.footer-brand h3{
+    margin-bottom:10px;
+}
+
+.footer-brand p{
+    color:#64748b;
+}
+
+.footer-links h4{
+    margin-bottom:12px;
+}
+
+.footer-links a{
+    display:block;
+    text-decoration:none;
+    color:#64748b;
+    margin-bottom:8px;
+}
+
+.footer-links a:hover{
+    color:#2563eb;
+}
+
+.footer-bottom{
+    text-align:center;
+    padding:15px;
+    color:#64748b;
+    border-top:1px solid #e2e8f0;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        height:auto;
+        padding:20px;
+        gap:15px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .container h1{
+        font-size:38px;
+    }
+
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <h2>⚡ EV Rental</h2>
+
+    <div class="nav-links">
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/profile/">Profile</a>
+        <a href="/myrides/">My Rides</a>
+        <a href="/logout/" class="btn-small">
+            Logout
+        </a>
+    </div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="container">
+
+    <h1>⚡ Book Your EV Ride</h1>
+
+    <p class="subtitle">
+        Scan a QR code or choose an available scooter and start riding instantly.
+    </p>
+
+    <div class="action-grid">
+
+        <a href="/scan/" class="action-card">
+
+            <i class="fas fa-qrcode"></i>
+
+            <h3>Scan QR Code</h3>
+
+            <p>
+                Scan the QR attached to any scooter and unlock it instantly.
+            </p>
+
+        </a>
+
+        <a href="/scooters/" class="action-card">
+
+            <i class="fas fa-motorcycle"></i>
+
+            <h3>Available Scooters</h3>
+
+            <p>
+                Browse all EV scooters available on your campus.
+            </p>
+
+        </a>
+
+    </div>
+
+    <div class="info-grid">
+
+        <div class="info-card">
+            <h3>🔋 Smart Battery</h3>
+            <p>
+                View battery level before booking any scooter.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>📍 GPS Tracking</h3>
+            <p>
+                Live ride tracking and location monitoring.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>🚨 SOS Support</h3>
+            <p>
+                Emergency support available throughout your ride.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+            <h3>EV Rental</h3>
+            <p>
+                Smart & eco-friendly mobility for students and hostels.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h4>Quick Links</h4>
+            <a href="/">Home</a>
+            <a href="/about/">About</a>
+            <a href="/login/">Login</a>
+            <a href="/signup/">Sign Up</a>
+        </div>
+
+        <div class="footer-links">
+            <h4>Connect</h4>
+
+            <a href="https://github.com/varchasva12" target="_blank">
+                <i class="fa-brands fa-github"></i> GitHub
+            </a>
+
+            <a href="https://www.linkedin.com/in/varchasva-modanwall-31349337a" target="_blank">
+                <i class="fa-brands fa-linkedin"></i> LinkedIn
+            </a>
+
+            <p>Email: varchasmodanwall.com</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 EV Rental · Made by <strong>Varchasva</strong>
+    </div>
+
+</footer>
+
+</body>
+</html>

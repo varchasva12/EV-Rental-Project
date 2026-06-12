@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | EV Rental</title>
+    <link rel="stylesheet" href="{% static 'css/signup.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="auth-page">
+        <div class="auth-card">
+
+    <div class="logo">⚡</div>
+
+    <h2>Create Account</h2>
+
+    <p class="subtitle">
+        Join EV Rental and start your smart campus journey
+    </p>
+
+    <form method="POST" autocomplete="off">
+        {% csrf_token %}
+
+        <input type="text" name="name" placeholder="Full Name" required>
+
+        <input type="email" name="email"
+               placeholder="College Email" autocomplete="off" required>
+
+        <input type="text" name="college"
+               placeholder="College Name" required>
+
+        <input type="text" name="hostel"
+               placeholder="Hostel Name" required>
+
+        <input type="password" name="password"
+               placeholder="Password"
+               autocomplete="new-password" required>
+
+        <input type="password"
+               name="confirm_password"
+               placeholder="Confirm Password"
+               autocomplete="new-password"
+               required>
+
+        <button type="submit">
+            Create Account
+        </button>
+    </form>
+
+    <div class="features">
+        <div>🔋 Battery Monitoring</div>
+        <div>📍 Live Tracking</div>
+        <div>🚨 SOS Alert</div>
+        <div>💳 Secure Payments</div>
+    </div>
+
+    <p class="switch-text">
+        Already have an account?
+        <a href="/login/">Login</a>
+    </p>
+
+</div>
+    
+
+</body>
+</html>

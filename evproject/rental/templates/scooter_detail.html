@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Scooter Details | EV Rental</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #1e293b,
+        #312e81
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+
+    font-family:'Segoe UI',sans-serif;
+}
+
+.card-box{
+    width:100%;
+    max-width:1100px;
+
+    background:white;
+
+    border-radius:30px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 30px 80px rgba(0,0,0,.25);
+}
+
+/* LEFT */
+
+.left-panel{
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color:white;
+
+    padding:50px 35px;
+
+    text-align:center;
+
+    height:100%;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.scooter-icon{
+    font-size:130px;
+    margin-bottom:20px;
+}
+
+.left-panel h2{
+    font-size:48px;
+    font-weight:700;
+}
+
+.qr-badge{
+    display:inline-block;
+
+    background:white;
+
+    color:#4338ca;
+
+    padding:10px 18px;
+
+    border-radius:30px;
+
+    font-weight:600;
+
+    margin-top:15px;
+}
+
+.battery-box{
+    margin-top:40px;
+}
+
+.battery-box h5{
+    opacity:.9;
+}
+
+.battery-box h2{
+    margin-top:10px;
+}
+
+/* RIGHT */
+
+.right-panel{
+    background:white;
+    padding:40px;
+}
+
+.page-title{
+    font-size:38px;
+    font-weight:700;
+    margin-bottom:25px;
+    color:#0f172a;
+}
+
+.metric{
+    background:#f8fafc;
+
+    padding:15px 18px;
+
+    border-radius:16px;
+
+    margin-bottom:12px;
+
+    border:1px solid #e2e8f0;
+
+    transition:.3s;
+}
+
+.metric:hover{
+    transform:translateY(-4px);
+}
+
+.metric h6{
+    color:#64748b;
+    margin-bottom:6px;
+}
+
+.metric h3{
+    margin:0;
+    color:#0f172a;
+}
+
+/* STATUS */
+
+.status{
+    display:inline-block;
+
+    padding:10px 18px;
+
+    border-radius:25px;
+
+    color:white;
+
+    font-weight:600;
+}
+
+.available{
+    background:#22c55e;
+}
+
+.reserved{
+    background:#ef4444;
+}
+
+/* BUTTON */
+
+.reserve-btn{
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    border-radius:16px;
+
+    margin-top:15px;
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed
+    );
+
+    color:white;
+
+    font-size:18px;
+
+    font-weight:700;
+
+    transition:.3s;
+}
+
+.reserve-btn:hover{
+    transform:translateY(-3px);
+
+    box-shadow:
+    0 10px 25px rgba(124,58,237,.4);
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    body{
+        padding:15px;
+    }
+
+    .left-panel{
+        padding:30px;
+    }
+
+    .right-panel{
+        padding:25px;
+    }
+
+    .page-title{
+        font-size:28px;
+    }
+
+    .scooter-icon{
+        font-size:90px;
+    }
+
+    .left-panel h2{
+        font-size:34px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="card-box">
+
+<div class="row g-0">
+
+<!-- LEFT SIDE -->
+
+<div class="col-md-5">
+
+<div class="left-panel">
+
+<div class="scooter-icon">
+🛵
+</div>
+
+<h2>
+{{ scooter.scooter_number }}
+</h2>
+
+<div>
+<span class="qr-badge">
+✅ QR Verified Vehicle
+</span>
+</div>
+
+<div class="battery-box">
+
+<h5>Battery Status</h5>
+
+<h2>
+🔋 {{ scooter.battery }}%
+</h2>
+
+<br>
+
+{% if scooter.reserved %}
+<span class="status reserved">
+Reserved
+</span>
+{% else %}
+<span class="status available">
+Available
+</span>
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+<!-- RIGHT SIDE -->
+
+<div class="col-md-7">
+
+<div class="right-panel">
+
+<h2 class="page-title">
+🛵 Scooter Details
+</h2>
+
+<div class="metric">
+<h6>Scooter Number</h6>
+<h3>{{ scooter.scooter_number }}</h3>
+</div>
+
+<div class="metric">
+<h6>Battery Level</h6>
+<h3>🔋 {{ scooter.battery }}%</h3>
+</div>
+
+<div class="metric">
+<h6>Status</h6>
+
+{% if scooter.reserved %}
+<span class="status reserved">
+Reserved
+</span>
+{% else %}
+<span class="status available">
+Available
+</span>
+{% endif %}
+
+</div>
+
+<div class="metric">
+<h6>Location</h6>
+<h3>📍 Campus Parking Zone</h3>
+</div>
+
+<div class="metric">
+
+<h6>Battery Health</h6>
+
+{% if scooter.battery >= 70 %}
+<h3>🟢 Excellent</h3>
+
+{% elif scooter.battery >= 30 %}
+<h3>🟡 Moderate</h3>
+
+{% else %}
+<h3>🔴 Low</h3>
+{% endif %}
+
+</div>
+
+{% if not scooter.reserved %}
+
+<a href="{% url 'reserve_scooter' scooter.id %}">
+<button class="reserve-btn">
+🚀 Reserve Scooter
+</button>
+</a>
+
+{% else %}
+
+<button class="reserve-btn" disabled>
+❌ Already Reserved
+</button>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

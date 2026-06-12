@@ -1,0 +1,307 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Scan QR | EV Rental</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(180deg,#f8fafc,#eef4ff);
+    min-height:100vh;
+}
+
+/* NAVBAR */
+
+.navbar{
+    background:white;
+    height:80px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 40px;
+    box-shadow:0 2px 20px rgba(0,0,0,.05);
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.brand h2{
+    color:#4f46e5;
+    font-size:28px;
+}
+
+.logo{
+    font-size:34px;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#334155;
+    font-weight:600;
+}
+
+.logout-btn{
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white!important;
+    padding:10px 18px;
+    border-radius:12px;
+}
+
+/* MAIN */
+
+.container{
+    max-width:1100px;
+    margin:30px auto;
+    padding:20px;
+}
+
+/* HERO */
+
+.hero-card{
+    background:white;
+    padding:25px 35px;
+    border-radius:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+    margin-bottom:20px;
+}
+
+.hero-card h1{
+    font-size:38px;
+    color:#1e293b;
+    margin-bottom:10px;
+}
+
+.hero-card p{
+    color:#64748b;
+    font-size:16px;
+}
+
+/* STATUS */
+
+.status-box{
+    background:white;
+    padding:18px 25px;
+    border-radius:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+    margin-bottom:20px;
+}
+
+.status-box h3{
+    color:#0f172a;
+    font-size:20px;
+}
+
+.status-box p{
+    color:#64748b;
+    margin-top:4px;
+}
+
+.status-badge{
+    background:#22c55e;
+    color:white;
+    padding:8px 18px;
+    border-radius:20px;
+    font-size:14px;
+    font-weight:700;
+}
+
+/* SCANNER CARD */
+
+.scanner-card{
+    background:white;
+    padding:25px;
+    border-radius:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.05);
+    text-align:center;
+}
+
+.scanner-card h2{
+    color:#0f172a;
+    margin-bottom:8px;
+}
+
+.scanner-card p{
+    color:#64748b;
+    margin-bottom:20px;
+}
+
+#reader{
+    width:100%;
+    max-width:650px;
+    margin:auto;
+    overflow:hidden;
+    border-radius:20px;
+    border:3px solid #4f46e5;
+    box-shadow:0 0 25px rgba(79,70,229,.20);
+}
+
+/* SUCCESS POPUP */
+
+.success-popup{
+    position:fixed;
+    top:25px;
+    right:25px;
+    background:#22c55e;
+    color:white;
+    padding:15px 22px;
+    border-radius:12px;
+    font-weight:700;
+    z-index:9999;
+    animation:slide .3s ease;
+}
+
+@keyframes slide{
+    from{
+        transform:translateX(80px);
+        opacity:0;
+    }
+    to{
+        transform:translateX(0);
+        opacity:1;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        height:auto;
+        padding:20px;
+        gap:15px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero-card h1{
+        font-size:30px;
+    }
+
+    .status-box{
+        flex-direction:column;
+        gap:12px;
+        text-align:center;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <div class="brand">
+        <div class="logo">⚡</div>
+        <h2>EV Rental</h2>
+    </div>
+
+    <div class="nav-links">
+        <a href="/dashboard/">Dashboard</a>
+        <a href="/map/">Campus Map</a>
+        <a href="/myrides/">My Rides</a>
+        <a href="/profile/">Profile</a>
+        <a href="/logout/" class="logout-btn">Logout</a>
+    </div>
+
+</div>
+
+<div class="container">
+
+    <div class="hero-card">
+        <h1>📷 Scan Scooter QR</h1>
+        <p>
+            Scan the QR code available on the scooter to instantly reserve
+            and start your ride.
+        </p>
+    </div>
+
+    <div class="status-box">
+
+        <div>
+            <h3>🛵 Ready To Scan</h3>
+            <p>Point your camera at the scooter QR code.</p>
+        </div>
+
+        <div class="status-badge">
+            ACTIVE
+        </div>
+
+    </div>
+
+    <div class="scanner-card">
+
+        <h2>QR Scanner</h2>
+        <p>Align the QR code within the frame</p>
+
+        <div id="reader"></div>
+
+    </div>
+
+</div>
+
+<script>
+
+function onScanSuccess(decodedText){
+
+    document.body.insertAdjacentHTML(
+        "beforeend",
+        `
+        <div class="success-popup">
+            ✅ Scooter Detected
+        </div>
+        `
+    );
+
+    setTimeout(()=>{
+        window.location.href = decodedText;
+    },1000);
+
+}
+
+let html5QrcodeScanner =
+new Html5QrcodeScanner(
+    "reader",
+    {
+        fps:10,
+        qrbox:250
+    }
+);
+
+html5QrcodeScanner.render(onScanSuccess);
+
+</script>
+
+</body>
+</html>

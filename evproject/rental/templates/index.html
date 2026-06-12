@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rental-EV</title>
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <h2>EV Rental</h2>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about/">About</a>
+            <a href="/login/">Login</a>
+        </div>
+    </div>
+
+    <div class="hero">
+        <img src="{% static 'images/Vehicle..png' %}" class="hero-image" alt="EV Bike and Car">
+        <div class="overlay"></div>
+        <div class="hero-text">
+            <h1>Easy EV Rentals for <span>Students</span></h1>
+            <p>Login first and pay only for the distance you travel</p>
+            <button onclick="location.href='/login/'">
+                Get Started
+            </button>
+        </div>
+    </div>
+
+    <section class="features">
+        <h2>Why Choose Us?</h2>
+        <div class="feature-box">
+            <div class="card">
+                <h3>⚡ Fast Booking</h3>
+                <p>Book your EV in seconds.</p>
+            </div>
+            <div class="card">
+                <h3>💰 Affordable Prices</h3>
+                <p>Pay only for distance travelled.</p>
+            </div>
+            <div class="card">
+                <h3>🌱 Eco Friendly</h3>
+                <p>Zero pollution rides.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>EV Rental</h3>
+                <p>Smart & eco-friendly mobility for students and hostels.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <a href="/">Home</a>
+                <a href="/about/">About</a>
+                <a href="/login/">Login</a>
+                <a href="/signup/">Sign Up</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Connect</h4>
+                <a href="https://github.com/varchasva12" target="_blank">
+                    <i class="fa-brands fa-github"></i> GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/varchasva-modanwall-31349337a" target="_blank">
+                    <i class="fa-brands fa-linkedin"></i> LinkedIn
+                </a>
+                <p>Email: varchasmodanwall.com</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 EV Rental · Made by <strong>Varchasva</strong>
+        </div>
+    </footer>
+
+</body>
+</html>

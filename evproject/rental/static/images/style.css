@@ -1,0 +1,73 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+:root{
+--black:#111;
+--yellow:#F5C800;
+--white:#fff;
+--text:#2a2a2a;
+--font-head:'Playfair Display',serif;
+--font-sans:'DM Sans',sans-serif;
+--font-display:'Bebas Neue',sans-serif;
+}
+
+body{
+font-family:var(--font-sans);
+background:var(--white);
+color:var(--text);
+}
+
+/* TOP BAR */
+.topbar{
+background:var(--black);
+color:#fff;
+text-align:center;
+padding:10px;
+font-size:0.8rem;
+}
+
+/* NAV */
+nav{
+position:sticky;
+top:0;
+background:#fff;
+border-bottom:2px solid var(--yellow);
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo-badge{
+background:var(--black);
+color:var(--yellow);
+padding:5px 10px;
+font-family:var(--font-display);
+}
+
+/* HERO */
+#hero{
+height:100vh;
+background:var(--black);
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+}
+
+.hero-h1{
+color:var(--white);
+font-size:3rem;
+}
+
+.hero-h1 em{
+color:var(--yellow);
+}
+
+.hero-desc{
+color:#ccc;
+margin-top:10px;
+}

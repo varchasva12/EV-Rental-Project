@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Admin SOS Alerts</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            padding:30px;
+        }
+
+        h1{
+            color:#d63031;
+            text-align:center;
+            margin-bottom:30px;
+        }
+
+        .card{
+            background:white;
+            border-radius:10px;
+            padding:20px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th{
+            background:#d63031;
+            color:white;
+            padding:15px;
+        }
+
+        td{
+            padding:12px;
+            border-bottom:1px solid #ddd;
+            text-align:center;
+        }
+
+        tr:hover{
+            background:#f9f9f9;
+        }
+
+        .danger{
+            color:red;
+            font-weight:bold;
+        }
+
+        .top-btn{
+            margin-bottom:20px;
+        }
+
+        .top-btn a{
+            text-decoration:none;
+            background:#0984e3;
+            color:white;
+            padding:10px 20px;
+            border-radius:5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<h1>🚨 SOS Emergency Alerts</h1>
+
+<div class="top-btn">
+    <a href="/admin-dashboard/">
+        ← Back to Dashboard
+    </a>
+</div>
+
+<div class="card">
+
+<table>
+
+<tr>
+    <th>User</th>
+    <th>Scooter</th>
+    <th>Latitude</th>
+    <th>Longitude</th>
+    <th>Time</th>
+</tr>
+
+{% for alert in alerts %}
+
+<tr>
+    <td>{{ alert.user.username }}</td>
+
+    <td>{{ alert.scooter.scooter_number }}</td>
+
+    <td>{{ alert.latitude }}</td>
+
+    <td>{{ alert.longitude }}</td>
+
+    <td class="danger">
+        {{ alert.created_at }}
+    </td>
+</tr>
+
+{% empty %}
+
+<tr>
+    <td colspan="5">
+        No SOS Alerts Found
+    </td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

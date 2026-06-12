@@ -1,0 +1,316 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EV Rental Dashboard</title>
+
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="logo">
+        ⚡ EV Rental
+    </div>
+
+    <div class="profile-card">
+        <div class="avatar">
+            {{ user.name|slice:":1" }}
+        </div>
+
+        <h4>{{ user.name }}</h4>
+        <p>{{ user.college }}</p>
+        <p>{{ completed_rides }} Completed Rides</p>
+    </div>
+
+    <a href="/dashboard/" class="active">
+        <i class="fas fa-home"></i>
+        Dashboard
+    </a>
+    <a href="/scan-qr/" class="action-card">
+    📷
+    <span>Scan QR</span>
+    </a>
+    <a href="/book/">
+        <i class="fas fa-motorcycle"></i>
+        Book Scooter
+    </a>
+
+    <a href="/map/">
+        <i class="fas fa-map-marker-alt"></i>
+        Campus Map
+    </a>
+
+    <a href="/myrides/">
+        <i class="fas fa-road"></i>
+        My Rides
+    </a>
+
+    <a href="/profile/">
+        <i class="fas fa-user"></i>
+        Profile
+    </a>
+
+    <a href="/notifications/">
+        <i class="fas fa-bell"></i>
+        Notifications
+    </a>
+
+    <div class="logout-section">
+        <a href="/logout/" class="logout-btn">
+            <i class="fas fa-sign-out-alt"></i>
+            Logout
+        </a>
+    </div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main-content">
+
+    <!-- TOP BAR -->
+
+    <div class="topbar">
+
+        <div>
+            <h1>👋 Welcome Back, {{ user.name }}</h1>
+            <p>Manage rides, bookings and campus mobility from one place.</p>
+        </div>
+
+
+    </div>
+
+    <!-- STATS -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card blue">
+            <div class="icon">🚀</div>
+            <h2>{{ completed_rides }}</h2>
+            <p>Total Rides</p>
+        </div>
+
+        <div class="stat-card purple">
+            <div class="icon">📍</div>
+            <h2>{{ total_distance }}</h2>
+            <p>Kilometers Travelled</p>
+        </div>
+
+        <div class="stat-card cyan">
+            <div class="icon">💳</div>
+            <h2>₹{{ total_fare|floatformat:2 }}</h2>
+            <p>Total Spend</p>
+        </div>
+
+        <div class="stat-card green">
+            <div class="icon">⭐</div>
+            <h2>{{ avg_rating|default:"0" }}</h2>
+            <p>Average Rating</p>
+        </div>
+
+    </div>
+
+    <!-- FLEET + ACTIVITY -->
+
+    <div class="dashboard-row">
+
+        <div class="fleet-card">
+
+            <h3>🛵 Campus Fleet Status</h3>
+
+            <div class="fleet-item">
+                <span>Available</span>
+                <strong>{{ available_scooters }}</strong>
+            </div>
+
+            <div class="fleet-item">
+                <span>Booked</span>
+                <strong>{{ booked_scooters }}</strong>
+            </div>
+
+            <div class="fleet-item">
+                <span>Low Battery</span>
+                <strong>{{ low_battery_scooters }}</strong>
+            </div>
+
+            <div class="fleet-item">
+                <span>Maintenance</span>
+                <strong>{{ maintenance_scooters }}</strong>
+            </div>
+
+        </div>
+
+        <div class="activity-card">
+
+    <h3>⚡ Recent Activity</h3>
+
+    <ul>
+
+        {% for ride in rides|slice:":4" %}
+
+        <li>
+            🛵 {{ ride.scooter.scooter_number }}
+            -
+            {{ ride.status }}
+        </li>
+
+        {% empty %}
+
+        <li>No recent activity</li>
+
+        {% endfor %}
+
+    </ul>
+
+    </div>
+
+    </div>
+
+    <!-- QUICK ACTIONS -->
+
+    <h2 class="section-title">
+        Quick Actions
+    </h2>
+
+    <div class="action-grid">
+
+    <a href="/scan-qr/" class="action-card">
+        📷
+        <span>Scan QR</span>
+    </a>
+
+    <a href="/book/" class="action-card">
+        🛵
+        <span>Book EV</span>
+    </a>
+
+    <a href="/map/" class="action-card">
+        📍
+        <span>Campus Map</span>
+    </a>
+
+    <a href="/myrides/" class="action-card">
+        🚀
+        <span>My Rides</span>
+    </a>
+
+    <a href="/notifications/" class="action-card">
+        🔔
+        <span>Notifications</span>
+    </a>
+
+</div>
+    <!-- NOTIFICATIONS -->
+
+    <h2 class="section-title">
+        System Updates
+    </h2>
+
+    <div class="notification-box">
+
+        {% for notification in notifications %}
+
+            <div class="notification-item">
+                {{ notification.message }}
+        
+                <small>
+                    {{ notification.created_at|date:"d M Y, h:i A" }}
+                </small>
+            </div>
+
+        {% empty %}
+
+        <div class="notification-item">
+            No notifications available.
+        </div>
+
+    {% endfor %}
+
+</div>
+
+
+    <!-- RECENT RIDES -->
+
+    <h2 class="section-title">
+        Recent Rides
+    </h2>
+
+    <div class="rides-grid">
+
+        {% for ride in rides|slice:":9" %}
+
+        <div class="ride-card">
+
+            <h3>🛵 {{ ride.scooter.scooter_number }}</h3>
+
+            <p>
+                Distance:
+                <strong>{{ ride.distance }} km</strong>
+            </p>
+
+            <p>
+                Fare:
+                <strong>₹{{ ride.fare|floatformat:2 }}</strong>
+            </p>
+            <p>
+                ⭐ Rating:
+                <strong>{{ ride.rating|default:"Not Rated" }}</strong>
+            </p>
+            <p>
+            Status:
+            <span class="status {% if ride.status == 'Completed' %}completed{% else %}booked{% endif %}">
+                {{ ride.status }}
+            </span>
+            </p>            
+
+            <p>
+    Start Time:
+    <strong>
+        {{ ride.start_time|date:"d M Y, h:i A" }}
+    </strong>
+</p>
+
+            {% if ride.status == "Booked" %}
+
+<a href="/start_ride/{{ ride.id }}/">
+    <button class="ride-btn">
+        Start Ride
+    </button>
+</a>
+
+{% endif %}
+
+{% if ride.status == "Completed" %}
+
+<a href="/ride-summary/{{ ride.id }}/">
+    <button class="ride-btn">
+        View Summary
+    </button>
+</a>
+
+{% endif %}
+
+        </div>
+
+        {% empty %}
+
+        <div class="ride-card">
+            No rides available.
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Live Scooter Map</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Segoe UI;
+}
+
+.sidebar{
+width:280px;
+height:100vh;
+background:#0f172a;
+position:fixed;
+left:0;
+top:0;
+padding:25px;
+box-shadow:5px 0 20px rgba(0,0,0,.2);
+}
+
+.sidebar h2{
+color:white;
+margin-bottom:30px;
+}
+
+.sidebar a{
+display:block;
+color:#cbd5e1;
+padding:14px;
+text-decoration:none;
+border-radius:10px;
+margin-bottom:8px;
+transition:.3s;
+}
+
+.sidebar a:hover{
+background:#1e293b;
+color:white;
+}
+
+#map{
+margin-left:280px;
+height:100vh;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2 style="color:white;">
+⚡ EV Rental
+</h2>
+
+<a href="/admin-dashboard/">Dashboard</a>
+<a href="/admin-vehicles/">Vehicles</a>
+<a href="/admin-users/">Users</a>
+<a href="/admin-rides/">Rides</a>
+<a href="/admin-payments/">Payments</a>
+
+</div>
+
+<div id="map"></div>
+<script>
+
+let scooters = {{ scooters_json|safe }};
+
+let map = L.map('map').setView([28.4726,77.4768],15);
+
+L.tileLayer(
+'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+{
+    attribution:'OpenStreetMap'
+}
+).addTo(map);
+
+scooters.forEach(function(scooter){
+
+    let marker = L.marker([
+        scooter.lat,
+        scooter.lng
+    ]).addTo(map);
+
+    let batteryColor = "green";
+
+    if(scooter.battery < 30){
+        batteryColor = "red";
+    }
+    else if(scooter.battery < 70){
+        batteryColor = "orange";
+    }
+
+    marker.bindPopup(
+
+    `
+    <div style="width:220px">
+
+        <h4>🛵 ${scooter.number}</h4>
+
+        <hr>
+
+        <p>
+        🔋 Battery:
+        <b style="color:${batteryColor}">
+        ${scooter.battery}%
+        </b>
+        </p>
+
+        <p>
+        🚦 Status:
+        <b>${scooter.status}</b>
+        </p>
+
+        <p>
+        👤 User:
+        <b>${scooter.user}</b>
+        </p>
+
+        <p>
+        📌 Reserved:
+        <b>${scooter.reserved}</b>
+        </p>
+
+        <p>
+        📍 Location:
+        ${scooter.lat.toFixed(4)},
+        ${scooter.lng.toFixed(4)}
+        </p>
+
+        <p style="color:green;font-weight:bold;">
+        🟢 Live Tracking Enabled
+        </p>
+
+    </div>
+    `
+
+    );
+
+});
+
+</script>
+</body>
+</html>
